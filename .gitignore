@@ -74,6 +74,11 @@ build/
 *.swo
 *~
 
+# Slide decks — may contain embedded author metadata; share separately
+*.pptx
+*.ppt
+*.key
+
 # =============================================================================
 # Arduino / IDE build artifacts
 # =============================================================================
