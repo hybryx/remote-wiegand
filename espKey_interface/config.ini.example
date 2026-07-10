@@ -1,0 +1,55 @@
+# ESPKey Interface Configuration
+#
+# Copy this file to config.ini and fill in your values.
+# config.ini is gitignored and never committed.
+#
+# Usage:
+#   cp config.ini.example config.ini
+#   nano config.ini
+#   sudo ./deploy.sh
+
+# ─── WiFi ────────────────────────────────────────────────────────────
+# The ESPKey device's WiFi access point.
+# Used by deploy.sh to create a NetworkManager connection profile.
+# Python application code does not read this section.
+[wifi]
+
+# SSID broadcast by the ESPKey device (visible on the label or in nmcli dev wifi list)
+ssid = ESPKey-XXXXXX
+
+# WPA2 passphrase for the ESPKey AP
+password = yourpassword
+
+# IPv4 route metric for this WiFi interface.
+# Lower = higher priority. Recommended ladder:
+#   eth0 (wired LAN / bench)  = 100
+#   wlan0 (ESPKey AP)         = 200
+#   usb0 (cellular / Tailscale backhaul) = 700
+route_metric = 200
+
+# ─── ESPKey Device ───────────────────────────────────────────────────
+# HTTP API settings for the ESPKey device.
+# Used by the Python application.
+[espkey]
+
+# IP address of the ESPKey device.
+# The ESPKey runs its own AP; connected clients are assigned addresses in
+# 192.168.4.0/24 and the device itself is always at 192.168.4.1.
+host = 192.168.4.1
+
+# HTTP port (ESPKey always listens on 80)
+port = 80
+
+# Basic auth credentials — leave blank if the device has no auth configured.
+# The ESPKey firmware supports optional HTTP basic auth via config.json.
+username =
+password =
+
+# HTTP request timeout in seconds
+timeout = 10
+
+# How often to poll for new credentials in monitor mode (seconds)
+poll_interval = 5
+
+# Directory where exported credential files (CSV/JSON) are written
+export_dir = /opt/espkey/exports

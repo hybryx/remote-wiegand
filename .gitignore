@@ -1,0 +1,93 @@
+# =============================================================================
+# Sensitive / credentials — NEVER commit these
+# =============================================================================
+
+# ESPKey live device configuration (contains WiFi PSK and device identifiers)
+espKey_interface/config.ini
+
+# SSH keys — generate your own; never store in this repo
+keys/
+*.pem
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+*.key
+
+# Any .env files
+.env
+.env.*
+!.env.example
+
+# =============================================================================
+# Runtime / output files — contain operational data, device-specific info
+# =============================================================================
+
+# Log files (may contain captured credentials, device IDs, timestamps)
+*.log
+
+# Credential export files
+espKey_interface/exports/*.csv
+espKey_interface/exports/*.json
+
+# =============================================================================
+# Python
+# =============================================================================
+
+# Virtual environments
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# =============================================================================
+# macOS
+# =============================================================================
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+
+# =============================================================================
+# Office / editor temp files
+# =============================================================================
+
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# Arduino / IDE build artifacts
+# =============================================================================
+
+build/
+*.elf
+*.hex
+*.bin
+*.map
+
+# =============================================================================
+# Nested git repositories
+# =============================================================================
+
+# Prevent accidentally embedding a nested .git from a sub-project
+# (list sub-directories that should NOT have their own .git tracked)
+raspberryPi/.git/

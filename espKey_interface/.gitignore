@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Exports (generated data)
+exports/*.csv
+exports/*.json
+
+# Config file with credentials — copy config.ini.example to config.ini to configure
+config.ini
+
+# Log files — may contain live device data
+*.log
+
+# IDE
+.vscode/
+.idea/
+
